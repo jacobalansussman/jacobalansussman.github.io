@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+import { SITE } from '../site.config';
+---
+
+<Base
+  title="Projects"
+  description="Public projects by Jacob Sussman: Lean 4 proofs and papers on fast transforms, sieve theory and zero-free regions."
+>
+  <div class="wrap page">
+    <header class="page-head">
+      <span class="label">Projects</span>
+      <h1>Public projects</h1>
+      <p>
+        Here are my math side projects so far. Each one has its own public repo on GitHub.
+      </p>
+    </header>
+
+    <ul class="card-grid">
+      {
+        projects.map((project) => (
+          <li>
+            <ProjectCard project={project} headingLevel="h2" />
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="meta more-repos">
+      More on <a href={SITE.links.github}>GitHub</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .more-repos {
+    margin-top: 2.5rem;
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import type { Post } from '../utils/posts';
+import { formatDate, isoDate, readingTime } from '../utils/format';
+
+interface Props {
+  posts: Post[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { posts, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="meta">No posts yet.</p>
+  ) : (
+    <ol class="posts">
+      {posts.map((post) => (
+        <li class="post">
+          <p class="meta">
+            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+            <span aria-hidden="true"> · </span>
+            <span>{readingTime(post.body)}</span>
+          </p>
+          <Heading class="title">
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </Heading>
+          <p class="desc">{post.data.description}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post:first-child {
+    padding-top: 0;
+  }
+
+  .post .meta {
+    margin: 0 0 0.25rem;
+  }
+
+  .title {
+    margin: 0 0 0.375rem;
+    font-size: 1.25rem;
+  }
+
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .desc {
+    margin: 0;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <div class="wrap narrow page notfound">
+    <p class="label">Error 404</p>
+    <h1>Open circuit</h1>
+    <p class="lede">Nothing is connected at this address. The page may have moved, or the link may have a typo.</p>
+    <ul class="meta routes">
+      <li><a href="/">Home</a></li>
+      <li><a href="/resume/">Résumé</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .notfound .label {
+    margin-bottom: 0.75rem;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    color: var(--muted);
+  }
+
+  .routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    padding: 0;
+    margin: 2rem 0 0;
+    list-style: none;
+  }
+
+  .routes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

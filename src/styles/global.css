@@ -1,0 +1,645 @@
+/* ==========================================================================
+   Tokens
+   Light: warm paper and ink. Dark: deep slate. One accent: solder-mask green.
+   Accent on background: 5.9:1 (light), 8.0:1 (dark). Muted text: 5.9:1 / 7.2:1.
+   Code tokens on --code-bg: ink 14:1, accent 5.5:1, muted 5.5:1, string 6.4:1 (light);
+   ink 14:1, accent 8.5:1, muted 7.7:1, string 11:1 (dark).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #f6f3ea;
+  --surface: #fbf9f3;
+  --ink: #1c1e21;
+  --muted: #5a5d63;
+  --dim: #6b6e74;
+  --rule: #d8d2c3;
+  --rule-strong: #b9b2a2;
+  --grid: rgb(26 107 67 / 0.07);
+  --grid-major: rgb(26 107 67 / 0.12);
+  --accent: #1a6b43;
+  --on-accent: #f6f3ea;
+  --accent-soft: rgb(26 107 67 / 0.1);
+  --code-bg: #efebe0;
+  --code-string: #6a4f1c;
+  --code-deleted: #9b2c2c;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --measure: 68ch;
+  --page: 72rem;
+  --gutter: 1rem;
+  /* Drafting corners: barely rounded. */
+  --radius: 3px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+/* Dark tokens apply on screen only, so printing always uses the light (paper) palette. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #151b22;
+    --surface: #1b222a;
+    --ink: #e5e3dc;
+    --muted: #a1a8b2;
+    --dim: #878e98;
+    --rule: #2b3440;
+    --rule-strong: #3d4855;
+    --grid: rgb(88 196 138 / 0.06);
+    --grid-major: rgb(88 196 138 / 0.1);
+    --accent: #58c48a;
+    --on-accent: #151b22;
+    --accent-soft: rgb(88 196 138 / 0.12);
+    --code-bg: #10151b;
+    --code-string: #d8c9a3;
+    --code-deleted: #f0a0a0;
+  }
+}
+
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #151b22;
+    --surface: #1b222a;
+    --ink: #e5e3dc;
+    --muted: #a1a8b2;
+    --dim: #878e98;
+    --rule: #2b3440;
+    --rule-strong: #3d4855;
+    --grid: rgb(88 196 138 / 0.06);
+    --grid-major: rgb(88 196 138 / 0.1);
+    --accent: #58c48a;
+    --on-accent: #151b22;
+    --accent-soft: rgb(88 196 138 / 0.12);
+    --code-bg: #10151b;
+    --code-string: #d8c9a3;
+    --code-deleted: #f0a0a0;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* --sticky-h is set by pages with a sticky bar (the résumé filter), so anchor jumps and
+     keyboard focus never land underneath it. */
+  scroll-padding-top: calc(var(--sticky-h, 0px) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Elements that only work with JavaScript stay hidden until it runs. */
+html:not(.js) .js-only {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Reading-width pages (blog, posts, 404) keep the page's left margin, like every other page;
+   only the line length is limited. */
+.narrow > * {
+  max-width: var(--measure);
+}
+
+.page {
+  padding-block: 3rem 4rem;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding-block: 4rem 5rem;
+  }
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* Mono metadata: labels, dates, chips, captions. */
+.meta,
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Notebook-style section numbers: "01 Experience". Decorative, so hidden from screen readers. */
+.sec-num {
+  display: inline-block;
+  min-width: 2.25em;
+  margin-right: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  vertical-align: 0.15em;
+}
+
+.page-head {
+  margin-bottom: 2.5rem;
+}
+
+.page-head .label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.page-head p {
+  color: var(--muted);
+  max-width: var(--measure);
+  font-size: 1.125rem;
+}
+
+/* Small tag / language label */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tag-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Arrow-style text link */
+.more {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* Cards: hairline rules, no drop shadows. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ==========================================================================
+   Title block: a drafting-sheet style box of labelled cells (résumé head, home spec).
+   ========================================================================== */
+
+.title-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  /* Inner rules come from each cell's own top and left borders, clipped at the box edge. */
+  overflow: hidden;
+}
+
+/* Pages set --tb-cols to the number of columns they want from 40rem up. */
+@media (min-width: 40rem) {
+  .title-block {
+    grid-template-columns: repeat(var(--tb-cols, 1), minmax(0, 1fr));
+  }
+}
+
+.tb-cell {
+  margin: -1px 0 0 -1px;
+  padding: 0.75rem 1rem 0.875rem;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.tb-cell.tb-wide {
+  grid-column: 1 / -1;
+}
+
+.tb-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.tb-value {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Prose (blog posts)
+   ========================================================================== */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+  margin-bottom: 0;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin-top: 2.25em;
+  margin-bottom: 0;
+}
+
+.prose h3 {
+  font-size: 1.1875rem;
+  margin-top: 2em;
+  margin-bottom: 0;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.75em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose :not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
+}
+
+.prose pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  line-height: 1.55;
+  font-size: 0.875rem;
+}
+
+.prose img,
+.prose video {
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+}
+
+.prose iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.prose hr {
+  margin: 2.5em 0;
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+/* Syntax highlighting. Shiki's css-variables theme (astro.config.mjs) writes
+   var(--astro-code-*) on every token; these map them to the site's own colours, so code
+   follows the light/dark theme with one accent: keywords in green, strings in a sepia ink,
+   comments in muted italic, everything else in ink. */
+.astro-code {
+  --astro-code-foreground: var(--ink);
+  --astro-code-background: var(--code-bg);
+  --astro-code-token-keyword: var(--accent);
+  --astro-code-token-link: var(--accent);
+  --astro-code-token-comment: var(--muted);
+  --astro-code-token-punctuation: var(--muted);
+  --astro-code-token-string: var(--code-string);
+  --astro-code-token-string-expression: var(--code-string);
+  --astro-code-token-constant: var(--ink);
+  --astro-code-token-function: var(--ink);
+  --astro-code-token-parameter: var(--ink);
+  --astro-code-token-inserted: var(--accent);
+  --astro-code-token-deleted: var(--code-deleted);
+  --astro-code-token-changed: var(--code-string);
+  --astro-code-ansi-black: var(--ink);
+  --astro-code-ansi-red: var(--code-deleted);
+  --astro-code-ansi-green: var(--accent);
+  --astro-code-ansi-yellow: var(--code-string);
+  --astro-code-ansi-blue: var(--ink);
+  --astro-code-ansi-magenta: var(--ink);
+  --astro-code-ansi-cyan: var(--accent);
+  --astro-code-ansi-white: var(--muted);
+  --astro-code-ansi-bright-black: var(--muted);
+  --astro-code-ansi-bright-red: var(--code-deleted);
+  --astro-code-ansi-bright-green: var(--accent);
+  --astro-code-ansi-bright-yellow: var(--code-string);
+  --astro-code-ansi-bright-blue: var(--ink);
+  --astro-code-ansi-bright-magenta: var(--ink);
+  --astro-code-ansi-bright-cyan: var(--accent);
+  --astro-code-ansi-bright-white: var(--ink);
+}
+
+.astro-code span[style*='--astro-code-token-comment'] {
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Print: always black ink on white paper, whatever the screen theme.
+   ========================================================================== */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #333;
+    --dim: #333;
+    --rule: #bbb;
+    --rule-strong: #888;
+    --accent: #000;
+    --on-accent: #fff;
+    --accent-soft: transparent;
+    --code-bg: #f4f4f4;
+    --code-string: #000;
+    --code-deleted: #000;
+  }
+
+  .site-header nav,
+  .theme-toggle,
+  .site-footer,
+  .skip-link,
+  .js-only {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card {
+    break-inside: avoid;
+  }
+}
+
+main:focus {
+  outline: none;
+}

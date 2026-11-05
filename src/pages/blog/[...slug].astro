@@ -1,0 +1,140 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Post } from '../../utils/posts';
+import { formatDate, isoDate, readingTime } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      // Posts are newest first, so the "next" (newer) post is the one before.
+      newer: posts[i - 1],
+      older: posts[i + 1],
+    },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.description} type="article" published={isoDate(post.data.date)}>
+  <article class="wrap narrow page">
+    <header class="post-head">
+      <p class="meta">
+        <a href="/blog/">Blog</a>
+        <span aria-hidden="true"> / </span>
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <span aria-hidden="true"> · </span>
+        <span>{readingTime(post.body)}</span>
+        {
+          post.data.updated && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <span>
+                Updated <time datetime={isoDate(post.data.updated)}>{formatDate(post.data.updated)}</time>
+              </span>
+            </>
+          )
+        }
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      (newer || older) && (
+        <nav class="pager" aria-label="More posts">
+          {older ? (
+            <a class="pager-link" href={`/blog/${older.id}/`} rel="prev">
+              <span class="label">← Older</span>
+              <span>{older.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <a class="pager-link next" href={`/blog/${newer.id}/`} rel="next">
+              <span class="label">Newer →</span>
+              <span>{newer.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+
+    <p class="back meta"><a href="/blog/">← All posts</a></p>
+  </article>
+</Base>
+
+<style>
+  .post-head {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-head .meta {
+    margin-bottom: 1rem;
+  }
+
+  .post-head h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    color: var(--muted);
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pager-link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .pager-link:hover {
+    border-color: var(--accent);
+  }
+
+  .pager-link .label {
+    color: var(--accent);
+  }
+
+  .next {
+    text-align: right;
+    grid-column: 2;
+  }
+
+  .back {
+    margin-top: 2.5rem;
+  }
+</style>

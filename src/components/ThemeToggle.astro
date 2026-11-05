@@ -1,0 +1,104 @@
+---
+/**
+ * Light/dark toggle. The icon shown is driven by CSS (so it is right before
+ * any script runs); the script only flips data-theme and remembers the choice.
+ */
+---
+
+<button class="theme-toggle js-only" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+  <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path
+      d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5a8.5 8.5 0 1 0 10.9 10.9Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linejoin="round"></path>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+    <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path>
+    </g>
+  </svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const current = (): 'light' | 'dark' => {
+    const set = root.getAttribute('data-theme');
+    if (set === 'light' || set === 'dark') return set;
+    return media.matches ? 'dark' : 'light';
+  };
+
+  const label = () => {
+    if (!button) return;
+    const next = current() === 'dark' ? 'light' : 'dark';
+    button.setAttribute('aria-label', `Switch to ${next} theme`);
+    button.title = `Switch to ${next} theme`;
+  };
+
+  button?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* Storage can be unavailable (private mode, blocked); the choice then lasts for this page only. */
+    }
+    label();
+  });
+
+  media.addEventListener('change', label);
+  label();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    justify-self: end;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--rule-strong);
+    color: var(--accent);
+  }
+
+  .theme-toggle svg {
+    grid-area: 1 / 1;
+  }
+
+  /* Light theme shows the moon (switch to dark); dark theme shows the sun. */
+  .icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  :global(:root[data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .icon-sun {
+      display: block;
+    }
+
+    :global(:root:not([data-theme='light'])) .icon-moon {
+      display: none;
+    }
+  }
+</style>

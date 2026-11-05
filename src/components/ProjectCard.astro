@@ -1,0 +1,98 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  /** Show the repository's own one-line description under the summary. */
+  showTechnical?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, showTechnical = true, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="card project">
+  <div class="top">
+    <span class="tag"><span class="tag-dot" aria-hidden="true"></span>{project.language}</span>
+  </div>
+  <Heading class="name"><a href={project.url}>{project.name}</a></Heading>
+  <p class="summary">{project.summary}</p>
+  {
+    showTechnical && (
+      <p class="technical">
+        <span class="label">Repo description</span>
+        <span>{project.technical}</span>
+      </p>
+    )
+  }
+  <a class="more repo" href={project.url}>
+    View on GitHub<span class="visually-hidden">: {project.name}</span>
+    <span aria-hidden="true">→</span>
+  </a>
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+  }
+
+  .top {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .name a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .name a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .summary {
+    margin: 0;
+    font-size: 0.9688rem;
+  }
+
+  .technical {
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--muted);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .technical .label {
+    font-size: 0.6875rem;
+  }
+
+  .repo {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375em;
+  }
+</style>
