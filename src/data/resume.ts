@@ -160,14 +160,14 @@ export const skills: SkillGroup[] = [
 
 export const certifications: Certification[] = [
   {
-    name: 'Certified IPC Specialist, IPC-7711/7721 (rework, modification and repair of electronic assemblies)',
-    date: 'February 2022',
-    tags: ['pcb'],
-  },
-  {
     name: 'Quantum Technology: Computing and Sensing MicroMasters, PurdueX',
     date: 'May 2025',
     tags: [],
+  },
+  {
+    name: 'Certified IPC Specialist, IPC-7711/7721 (rework, modification and repair of electronic assemblies)',
+    date: 'February 2022',
+    tags: ['pcb'],
   },
 ];
 
