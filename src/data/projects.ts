@@ -24,6 +24,8 @@ export interface Project {
   tags: SkillTag[];
   /** Shown on the home page. */
   featured?: boolean;
+  /** Shown first among the home page's projects. */
+  pinned?: boolean;
 }
 
 const gh = (repo: string) => `https://github.com/jacobalansussman/${repo}`;
@@ -74,6 +76,7 @@ export const projects: Project[] = [
       'There were 1,072 hours and 18 minutes between OpenAI’s public Lean release of its quasi-Riemann hypothesis proof on 6 October 2026, which showed that no Dirichlet L-function has a zero with real part above 0.875, and Levent Alpöge’s public Lean release of his Generalized Riemann Hypothesis proof on 20 November 2026, which brought that down to 0.5. For 15 hours and 19 minutes on 28 October 2026, I held the world record for a published, formally verified bound between the two, with a Lean proof that none has a zero with real part above 0.8739558. The repository also maps 66 dead ends for anyone going after a bigger improvement. I did the work with the help of AI agents (Claude Opus 5.5).',
     technical:
       'My work on the Quasi-Riemann Tracker: a map of 66 dead ends below the record with its scripts, Lean proofs of θ = 0.8739558 (merged), 0.8739167 and 0.873903, a conditional θ = 0.8735111, the history, and replay tools',
+    pinned: true,
     resume:
       'There were 1,072 hours and 18 minutes between OpenAI’s public Lean release of its quasi-Riemann hypothesis proof on 6 October 2026, which showed that no Dirichlet L-function has a zero with real part above 0.875, and Levent Alpöge’s public Lean release of his Generalized Riemann Hypothesis proof on 20 November 2026, which brought that down to 0.5. For 15 hours and 19 minutes on 28 October 2026, I held the world record for a published, formally verified bound between the two, with a Lean proof that none has a zero with real part above 0.8739558.',
     tags: ['lean'],
@@ -93,4 +96,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
+export const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
