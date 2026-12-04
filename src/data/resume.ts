@@ -166,7 +166,7 @@ export const certifications: Certification[] = [
   },
   {
     name: 'Certified IPC Specialist, IPC-7711/7721 (rework, modification and repair of electronic assemblies)',
-    date: 'January 2026',
+    date: 'Renewed January 2026',
     tags: ['pcb'],
   },
 ];
