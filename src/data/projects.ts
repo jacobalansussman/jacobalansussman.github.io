@@ -18,6 +18,8 @@ export interface Project {
   summary: string;
   /** The repository's own description, verbatim. */
   technical: string;
+  /** Shown on /resume in place of `technical`, when the résumé needs more than the repository description. */
+  resume?: string;
   /** Résumé filter tags. */
   tags: SkillTag[];
   /** Shown on the home page. */
@@ -69,9 +71,11 @@ export const projects: Project[] = [
     language: 'Lean',
     model: 'Claude Opus 5.5',
     summary:
-      'On the Quasi-Riemann Tracker, people are working to lower θ, the boundary past which no Dirichlet L-function can have a zero. My Lean-checked bound, θ = 0.8739558, was merged and stayed the tracker’s best for most of a day, though others have since gone well below it. The repository also maps 66 dead ends for anyone going after a bigger improvement. I did the work with the help of AI agents (Claude Opus 5.5).',
+      'There were 1,072 hours and 18 minutes between OpenAI’s public Lean release of its quasi-Riemann hypothesis proof on 6 October 2026, which showed that no Dirichlet L-function has a zero with real part above 0.875, and Levent Alpöge’s public Lean release of his Generalized Riemann Hypothesis proof on 20 November 2026, which brought that down to 0.5. For 15 hours and 19 minutes on 28 October 2026, I held the world record for a published, formally verified bound between the two, with a Lean proof that none has a zero with real part above 0.8739558. The repository also maps 66 dead ends for anyone going after a bigger improvement. I did the work with the help of AI agents (Claude Opus 5.5).',
     technical:
       'My work on the Quasi-Riemann Tracker: a map of 66 dead ends below the record with its scripts, Lean proofs of θ = 0.8739558 (merged), 0.8739167 and 0.873903, a conditional θ = 0.8735111, the history, and replay tools',
+    resume:
+      'There were 1,072 hours and 18 minutes between OpenAI’s public Lean release of its quasi-Riemann hypothesis proof on 6 October 2026, which showed that no Dirichlet L-function has a zero with real part above 0.875, and Levent Alpöge’s public Lean release of his Generalized Riemann Hypothesis proof on 20 November 2026, which brought that down to 0.5. For 15 hours and 19 minutes on 28 October 2026, I held the world record for a published, formally verified bound between the two, with a Lean proof that none has a zero with real part above 0.8739558.',
     tags: ['lean'],
     featured: true,
   },

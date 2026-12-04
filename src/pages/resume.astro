@@ -234,7 +234,7 @@ const githubLabel = SITE.links.github.replace(/^https?:\/\//, '');
                   <span class="tag">{p.model}</span>
                 </span>
               </div>
-              <p class="project-desc">{p.technical}</p>
+              <p class="project-desc">{p.resume ?? p.technical}</p>
             </li>
           ))
         }
