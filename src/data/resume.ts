@@ -165,7 +165,7 @@ export const certifications: Certification[] = [
     tags: ['pcb'],
   },
   {
-    name: 'Quantum Detectors and Sensors Certificate, PurdueX (part of the Quantum Technology: Detectors and Networking MicroMasters program)',
+    name: 'Quantum Technology: Detectors and Networking MicroMasters Program, PurdueX (completed the full program)',
     date: 'December 2023',
     tags: [],
   },
