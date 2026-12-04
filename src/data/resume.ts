@@ -165,7 +165,7 @@ export const certifications: Certification[] = [
     tags: ['pcb'],
   },
   {
-    name: 'Quantum Technology: Detectors and Networking MicroMasters Program, PurdueX (completed the full program)',
+    name: 'Quantum Technology: Computing and Sensing MicroMasters, PurdueX',
     date: 'December 2023',
     tags: [],
   },
