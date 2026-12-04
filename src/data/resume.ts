@@ -166,7 +166,7 @@ export const certifications: Certification[] = [
   },
   {
     name: 'Quantum Technology: Computing and Sensing MicroMasters, PurdueX',
-    date: 'December 2023',
+    date: 'May 2025',
     tags: [],
   },
 ];
